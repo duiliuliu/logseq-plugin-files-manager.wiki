@@ -9,11 +9,11 @@ Chinese/[English](https://github.com/duiliuliu/logseq-plugin-files-manager/wiki/
 
 ```json
 {
-  "createdTime": "${getDatetime()}", // Timestamp creation time; alternatively, use "${getDatetimeSkipJournal(page)}" to exclude journal pages
-  "icon": "${randomIcon(page)}", // Generates a random icon; skips journal pages if 'page' is specified, otherwise applies to all pages
-  "process": "{{renderer :todomaster}}", // Requires the todoMaster plugin for rendering
-  "heatMap": "{{renderer :days-year, [[${page.originalName}]]}}", // Requires the days plugin for rendering the heatmap based on the page's original name
-  "temperature": "${getTemperature(page)}" // Retrieves the temperature metric for the specified page
+  "createdTime": "${getDatetime()}", // 时间戳属性的创建时间，还可以设置值为"${getDatetimeSkipJournal(page) }"
+  "icon": "${randomIcon(page)}", // 随机icon，输入page则跳过journal页面，不输入则所有页面都可生成随机icon
+  "process": "{{renderer :todomaster}}", // 依赖todoMaster插件
+  "heatMap": "{{renderer :days-year, [[${page.originalName}]]}}", // 依赖days插件
+  "temperature": "${getTemperature(page)}"
 }
 ```
 
