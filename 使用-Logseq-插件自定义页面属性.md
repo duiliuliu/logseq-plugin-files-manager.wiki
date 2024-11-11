@@ -31,29 +31,44 @@ randomIcon(page): 根据页面返回一个随机图标。
     function test() {
         return "test";
     },
-    async function getTemperature(page) {
+    async function getTemperature(page) { 
         if (page?.["journal?"]) {
             return '';
         }
         try {
-            const response = await timeoutPromise(fetch("https://wttr.in/?format=%t"), 1000); 
+            const response = await fetch("https://wttr.in/shanghai?format=%t"); 
             if (!response.ok) {
                 throw new Error('Network response was not ok');
             }
             const data = await response.text();
-            return "温度-" + data;
+            return  data;
         } catch (error) { 
             return "";
         }
     },
-    function getDatetime() {  
-        return Date.now();
-    }
-    function getDatetimeSkipJournal(page) { 
+    function getDatetime(page) { 
         if (page?.["journal?"]) {
             return '';
         }
         return Date.now();
+    },
+    function getLocation(page){
+        if (page?.["journal?"]) {
+            return '';
+        }
+        return 'shanghai';
+    },
+    function getProgress(page){
+        if (page?.["journal?"]) {
+            return '';
+        }
+        return '{{renderer :todomaster}}';
+    },
+    function gettimecountdown(page){
+        if (page?.["journal?"]) {
+            return '';
+        }
+        return '{{renderer :flipcountdown-card, hiddenBlockProps:false}}';
     }
 ]
 ```
